@@ -149,7 +149,7 @@ irm https://raw.githubusercontent.com/Cohenjikan/ADOFAITrainer/refs/heads/main/w
 启动游戏后打开 `游戏目录\BepInEx\LogOutput.log`，看到包含这串文字的一行即成功（前缀与结尾会更长）：
 
 ```text
-ADOFAI Trainer (冰与火之舞修改器) v1.41 · 免费开源 FREE · github.com/Cohenjikan/ADOFAITrainer · loaded. Menu key = F3.
+ADOFAI Trainer (冰与火之舞修改器) v1.42 · 免费开源 FREE · github.com/Cohenjikan/ADOFAITrainer · loaded. Menu key = F3 · patches ok=2 fail=0.
 ```
 
 进入任意关卡，按 **F3** 呼出菜单。

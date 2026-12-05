@@ -149,7 +149,7 @@ The project's **only Harmony patch**. Manual play scores Perfect even when sligh
 After launching, open `<game>\BepInEx\LogOutput.log` and look for a line containing (the full line has a longer prefix and a trailing `Switches: ...` list):
 
 ```text
-ADOFAI Trainer (冰与火之舞修改器) v1.41 · 免费开源 FREE · github.com/Cohenjikan/ADOFAITrainer · loaded. Menu key = F3.
+ADOFAI Trainer (冰与火之舞修改器) v1.42 · 免费开源 FREE · github.com/Cohenjikan/ADOFAITrainer · loaded. Menu key = F3 · patches ok=2 fail=0.
 ```
 
 Enter any level and press **F3** to open the menu.

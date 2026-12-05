@@ -21,7 +21,7 @@ namespace ADOFAITrainer
     {
         public const string Guid = "com.cohen.adofaitrainer";
         public const string Name = "ADOFAI Trainer (冰与火之舞修改器) · macOS/Linux";
-        public const string Version = "1.41";
+        public const string Version = "1.42";
         public const string Repo = "github.com/Cohenjikan/ADOFAITrainer";
         public const string MacRepo = "github.com/MrTangLuyao/ADOFAITrainerMac";
         // Watermark, shown right after the version everywhere (title / top of menu / load log /

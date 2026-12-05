@@ -20,7 +20,7 @@ namespace ADOFAITrainer
     {
         public const string Guid = "com.cohen.adofaitrainer";
         public const string Name = "ADOFAI Trainer (冰与火之舞修改器)";
-        public const string Version = "1.41";
+        public const string Version = "1.42";
         public const string Repo = "github.com/Cohenjikan/ADOFAITrainer";
         // Watermark, shown right after the version everywhere (title / top of menu / load log /
         // About). It doubles as the integrity key — removing it disables the trainer.
@@ -55,10 +55,18 @@ namespace ADOFAITrainer
                 return; // do NOT PatchAll, do NOT enable any feature
             }
 
-            // One Harmony patch (JudgeWindowPatch in Patches.cs); the rest is plain field sets.
-            try { new Harmony(Guid).PatchAll(); }
-            catch (Exception e) { Log.LogError("PatchAll failed: " + e); }
-            Log.LogInfo($"{Name} v{Version} · {Mark} · loaded. Menu key = {_menuKey.Value}. " +
+            // Patch each [HarmonyPatch] class independently (judge-window patches in Patches.cs)
+            // so one method a game update changed can't take down the others; the rest of the
+            // trainer is plain field sets and needs no patching.
+            var harmony = new Harmony(Guid);
+            int ok = 0, fail = 0;
+            foreach (var t in typeof(Plugin).Assembly.GetTypes())
+            {
+                if (t.GetCustomAttributes(typeof(HarmonyPatch), true).Length == 0) continue;
+                try { harmony.CreateClassProcessor(t).Patch(); ok++; }
+                catch (Exception e) { fail++; Log.LogError($"patch {t.Name} failed: {e.Message}"); }
+            }
+            Log.LogInfo($"{Name} v{Version} · {Mark} · loaded. Menu key = {_menuKey.Value} · patches ok={ok} fail={fail}. " +
                         "Switches: RDC.auto / RDC.noHud / GCS.useNoFail / speedTrial / judge-window / unlockAllLevels.");
         }
 

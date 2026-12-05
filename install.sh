@@ -154,7 +154,7 @@ cat <<EOF
 
 ==> 完成！正常通过 Steam 启动游戏，进任意关卡按 F3 开/关菜单。
     验证：  grep ADOFAITrainerMac "$PLAYER_LOG"
-            期望：  ... v1.41 loaded · ... · Menu key = F3 · patches ok=1 fail=0
+            期望：  ... v1.42 loaded · ... · Menu key = F3 · patches ok=2 fail=0
     卸载：  curl -fsSL https://raw.githubusercontent.com/Cohenjikan/ADOFAITrainer/refs/heads/main/uninstall.sh | bash
     NOTE: 游戏更新或 Steam「验证文件完整性」会还原补丁 —— 重跑安装命令即可。
 EOF
